@@ -13,6 +13,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\CustomSaber\CustomSaber.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Include="BeatSaberModdingTools.Tasks" Version="2.0.0-beta7">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -34,6 +38,7 @@
     <ItemGroup>
         <EmbeddedResource Include="Resources\defaultsabers-image.jpg" />
         <EmbeddedResource Include="Resources\null-image.png" />
+        <EmbeddedResource Include="Resources\CustomSaber.dll" />
     </ItemGroup>
 
     <ItemGroup>

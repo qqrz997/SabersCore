@@ -1,5 +1,4 @@
-﻿using AssetComponents.Components.Sabers;
-using AssetComponents.Models;
+﻿using AssetComponents.Models;
 using SabersCore.Utilities.Common;
 using SabersCore.Utilities.Extensions;
 using UnityEngine;
@@ -8,11 +7,11 @@ namespace SabersCore.Models;
 
 internal class CustomSaberPrefab : ISaberPrefab
 {
-    private readonly SaberDescriptor prefab;
+    private readonly AssetComponents.Components.Sabers.SaberDescriptor prefab;
     private readonly ITrailData[] leftTrails = [];
     private readonly ITrailData[] rightTrails = [];
 
-    public CustomSaberPrefab(SaberDescriptor prefab)
+    public CustomSaberPrefab(AssetComponents.Components.Sabers.SaberDescriptor prefab)
     {
         this.prefab = prefab;
 
@@ -22,9 +21,9 @@ internal class CustomSaberPrefab : ISaberPrefab
             return;
         }
 
-        leftTrails = CustomTrailUtils.GetTrailsFromCustomSaber(prefab.leftSaber);
-        rightTrails = prefab.rightSaber != null ? CustomTrailUtils.GetTrailsFromCustomSaber(prefab.rightSaber) 
-            : CustomTrailUtils.GetTrailsFromCustomSaber(prefab.leftSaber, true);
+        leftTrails = CustomTrailUtils.GetTrailsFromSaber2(prefab.leftSaber);
+        rightTrails = prefab.rightSaber != null ? CustomTrailUtils.GetTrailsFromSaber2(prefab.rightSaber) 
+            : CustomTrailUtils.GetTrailsFromSaber2(prefab.leftSaber, true);
     }
 
     public SaberInstanceSet Instantiate()
@@ -32,7 +31,7 @@ internal class CustomSaberPrefab : ISaberPrefab
         var root = Object.Instantiate(prefab);
         var leftSaber = new CustomSaber(root.leftSaber);
         var rightSaber = new CustomSaber(root.rightSaber ? root.rightSaber : MirrorSaber(root.leftSaber));
-        return new(leftSaber, rightSaber, leftTrails, rightTrails);
+        return new(root.gameObject, leftSaber, rightSaber, leftTrails, rightTrails);
     }
 
     public ITrailData[] GetTrailsForType(SaberType saberType) => 

@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PluginResourcesPath>$(MSBuildThisFileDirectory)..\SabersCore\Resources\</PluginResourcesPath>
+    </PropertyGroup>
+
+    <Target Name="CopyToResources" AfterTargets="Build">
+        <MakeDir Directories="$(PluginResourcesPath)" />
+        <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginResourcesPath)" />
+    </Target>
+
+    <Target Name="CustomClean" BeforeTargets="CoreClean">
+        <Delete Files="$(PluginResourcesPath)$(TargetFileName)" />
+    </Target>
+</Project>

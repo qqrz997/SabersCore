@@ -75,7 +75,7 @@ internal class Saber2Loader
                 return new NoSaberData(saberFile, SaberLoaderError.NullAsset);
             }
             
-            var saberDescriptor = saberPrefab.GetComponent<SaberDescriptor>();
+            var saberDescriptor = saberPrefab.GetComponent<AssetComponents.Components.Sabers.SaberDescriptor>();
             if (saberDescriptor == null)
             {
                 bundle.Unload(true);
@@ -92,7 +92,7 @@ internal class Saber2Loader
             var authorName = RichTextString.Create(saber2.AuthorName);
             var saberIcon = PluginResources.NullCoverImage;
             var descriptor = new Descriptor(saberName, authorName, saberIcon);
-            var hasTrails = CustomTrailUtils.GetTrailsFromCustomSaber(saberPrefab).Any();
+            var hasTrails = CustomTrailUtils.GetTrailsFromSaber2(saberPrefab).Any();
             var metadata = new CustomSaberMetadata(saberFile, SaberLoaderError.None, descriptor, hasTrails);
             var saber2Prefab = new CustomSaberPrefab(saberDescriptor);
             

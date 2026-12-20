@@ -35,7 +35,15 @@ public class SaberInstanceSet : IDisposable
     public SaberInstanceSet WithTrails(ITrailData[] leftTrails, ITrailData[] rightTrails) => 
         new(root, LeftSaber, RightSaber, leftTrails, rightTrails);
 
-    private SaberInstanceSet(
+    /// <summary>
+    /// Creates a new saber set from existing sabers and trails. The saber set will manage the root saber GameObject.
+    /// </summary>
+    /// <param name="saberRoot">The root of the saber. Typically, this is what is instantiated.</param>
+    /// <param name="leftSaber">A single, existing saber</param>
+    /// <param name="rightSaber">A single, existing saber</param>
+    /// <param name="leftTrails">The trails to use on the left saber</param>
+    /// <param name="rightTrails">The trails to use on the right saber</param>
+    public SaberInstanceSet(
         GameObject? saberRoot,
         ISaber? leftSaber,
         ISaber? rightSaber,

@@ -48,7 +48,7 @@ public class CustomSaberTrail : SaberTrail
     public void SetSpecificColor(Color color)
     {
         foreach (var provider in trailData.ColorProviders) 
-            SetColor(provider.GetDefault());
+            SetColor(provider.GetDefault() with { Color = color });
     }
     
     private void SetColor(TrailColorInfo trailColorInfo)
