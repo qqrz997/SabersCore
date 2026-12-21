@@ -13,6 +13,10 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\CustomSaber\CustomSaber.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
         <PackageReference Include="BeatSaberModdingTools.Tasks" Version="2.0.0-beta7">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -32,19 +36,19 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Include="Resources\CustomSaber.dll" />
         <EmbeddedResource Include="Resources\defaultsabers-image.jpg" />
         <EmbeddedResource Include="Resources\null-image.png" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\CustomSaber\CustomSaber.csproj" />
+        <EmbeddedResource Include="Resources\CustomSaber.dll" />
     </ItemGroup>
 
     <ItemGroup>
         <Reference Include="AssetBundleLoadingTools">
             <Private>false</Private>
             <HintPath>$(BeatSaberDir)\Plugins\AssetBundleLoadingTools.dll</HintPath>
+        </Reference>
+        <Reference Include="AssetComponents">
+            <HintPath>$(BeatSaberDir)\Libs\AssetComponents.dll</HintPath>
+            <Private>false</Private>
         </Reference>
         <Reference Include="BeatmapCore">
             <Private>false</Private>
@@ -60,6 +64,10 @@
         </Reference>
         <Reference Include="BSML">
             <HintPath>$(BeatSaberDir)\Plugins\BSML.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
+        <Reference Include="Colors">
+            <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\Colors.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="DataModels">

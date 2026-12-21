@@ -1,6 +1,7 @@
 ﻿using System.Linq;
-using CustomSaber;
-using SabersCore.Utilities.Common;
+using AssetComponents.Components;
+using AssetComponents.Components.Sabers;
+using AssetComponents.Models;
 using SabersCore.Utilities.Extensions;
 using UnityEngine;
 
@@ -11,9 +12,10 @@ namespace SabersCore.Models;
 /// </summary>
 internal class CustomSaber : ISaber
 {
-    private readonly Material[] colorableMaterials;
+    private readonly MaterialColorer[] allColorers;
+    private readonly MaterialColorer[] saberColors;
+    private readonly MaterialColorer[] boostColors;
 
-    public bool InUse { get; set; }
     public GameObject GameObject { get; }
     public EventManager EventManager { get; }
 
@@ -22,14 +24,34 @@ internal class CustomSaber : ISaber
         GameObject = gameObject;
         GameObject.SetLayerRecursively(12);
         EventManager = gameObject.TryGetComponentOrAdd<EventManager>();
-        colorableMaterials = CustomTrailUtils.GetColorableSaberMaterials(gameObject).ToArray();
+        allColorers = gameObject.GetComponentsInChildren<MaterialColorer>() ?? [];
+        saberColors = allColorers.Where(colorer => colorer.UsesSaberColors()).ToArray();
+        boostColors = allColorers.Where(colorer => colorer.UsesBoostColors()).ToArray();
     }
 
-    public void SetColor(Color color)
+    public void SetColorScheme(ColorScheme colorScheme)
     {
-        foreach (var colorableMaterial in colorableMaterials)
+        foreach (var colorer in allColorers)
         {
-            colorableMaterial.SetColor(MaterialProperties.Color, color);
+            var color = colorScheme.GetColorByType(colorer.ColorSchemeType);
+            colorer.SetColor(color);
+        }
+    }
+
+    public void SetBoostColors(ColorScheme colorScheme, bool isBoostOn)
+    {
+        foreach (var colorer in boostColors)
+        {
+            var color = colorScheme.GetBoostColorByType(colorer.ColorSchemeType, isBoostOn);
+            colorer.SetColor(color);
+        }
+    }
+
+    public void SetSpecificColor(Color color)
+    {
+        foreach (var colorer in saberColors)
+        {
+            colorer.SetColor(color);
         }
     }
 

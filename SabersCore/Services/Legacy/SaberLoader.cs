@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Threading.Tasks;
+using CustomSaber;
 using SabersCore.Models;
 using SabersCore.Utilities.Common;
 using SabersCore.Utilities.Extensions;
@@ -60,20 +61,14 @@ internal class SaberLoader
             }
 
             spriteCache.AddSprite(saberFile.Hash, icon);
-
-            #if SHADER_DEBUG
-            await ShaderInfoDump.Instance.RegisterModelShaders(saberPrefab, descriptor.SaberName ?? "Unknown Saber");
-            #else
-            await ShaderRepairUtils.RepairSaberShadersAsync(saberPrefab);
-            #endif
             
             var saberName = RichTextString.Create(saberDescriptor.SaberName);
             var authorName = RichTextString.Create(saberDescriptor.AuthorName);
             var saberIcon = icon != null ? icon : PluginResources.NullCoverImage;
             var descriptor = new Descriptor(saberName, authorName, saberIcon);
-            var hasTrails = CustomTrailUtils.GetTrailsFromCustomSaber(saberPrefab).Any();
+            var hasTrails = CustomTrailUtils.GetTrailsFromLegacySaber(saberPrefab).Any();
             var metadata = new CustomSaberMetadata(saberFile, SaberLoaderError.None, descriptor, hasTrails); 
-            var customSaberPrefab = new CustomSaberPrefab(saberPrefab);
+            var customSaberPrefab = new LegacyCustomSaberPrefab(saberPrefab);
             return new CustomSaberData(metadata, customSaberPrefab);
         }
         catch (Exception ex)

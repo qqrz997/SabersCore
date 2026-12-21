@@ -1,4 +1,4 @@
-﻿namespace SabersCore.Models;
+namespace SabersCore.Models;
 
 internal class WhackerConfig
 {

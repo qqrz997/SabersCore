@@ -1,5 +1,4 @@
 ﻿using SabersCore.Models;
-using SabersCore.Utilities.Common;
 using SabersCore.Utilities.Extensions;
 using UnityEngine;
 using Zenject;
@@ -9,6 +8,7 @@ namespace SabersCore.Components;
 public class CustomSaberTrail : SaberTrail
 {
     private readonly SaberMovementData customTrailMovementData = new();
+    private readonly MaterialPropertyBlock materialPropertyBlock = new();
 
     private TimeHelper timeHelper = null!;
     private Transform trailTop = null!;
@@ -32,15 +32,30 @@ public class CustomSaberTrail : SaberTrail
     public bool UseWidthOverride { private get; set; }
     
     public ITrailData TrailData => trailData;
-    
-    public void SetColor(Color color)
+
+    public void SetColorScheme(ColorScheme colorScheme)
     {
-        _color = (trailData.UseCustomColor ? trailData.CustomColor : color) * trailData.ColorMultiplier;
-        
-        foreach (var trailMaterial in _trailRenderer._meshRenderer.materials)
-        {
-            trailMaterial.SetColor(MaterialProperties.Color, _color);
-        }
+        foreach (var provider in trailData.ColorProviders) 
+            SetColor(provider.GetColorInfo(colorScheme));
+    }
+    
+    public void SetBoostColors(ColorScheme colorScheme, bool isBoostOn)
+    {
+        foreach (var provider in trailData.ColorProviders) 
+            SetColor(provider.GetPropertiesWithBoostColors(colorScheme, isBoostOn));
+    }
+
+    public void SetSpecificColor(Color color)
+    {
+        foreach (var provider in trailData.ColorProviders) 
+            SetColor(provider.GetDefault() with { Color = color });
+    }
+    
+    private void SetColor(TrailColorInfo trailColorInfo)
+    {
+        if (trailColorInfo.ApplyToVertexColor) _color = trailColorInfo.Color;
+        materialPropertyBlock.SetColor(trailColorInfo.PropertyName, trailColorInfo.Color);
+        _trailRenderer._meshRenderer.SetPropertyBlock(materialPropertyBlock, trailColorInfo.MaterialIndex);
     }
     
     private new void Start()

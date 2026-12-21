@@ -32,7 +32,7 @@ internal class SaberFileManager : ISaberFileManager
     {
         progress.Report(0);
         
-        var fileInfos = directoryManager.CustomSabers.EnumerateSaberFiles(SearchOption.AllDirectories).ToList();
+        var fileInfos = EnumerateSaberFiles().ToList();
         int i = 0;
         int lastPercent = 0;
         var saberFileBag = new ConcurrentBag<SaberFileInfo>();
@@ -74,6 +74,17 @@ internal class SaberFileManager : ISaberFileManager
             return false;
         }
     }
+    
+    private static string[] SaberFileTypes => [
+        // todo: enable legacy file types after implementing shader patches
+        // "saber",
+        // "whacker",
+        "saber2"
+    ];
+
+    private IEnumerable<FileInfo> EnumerateSaberFiles() =>
+        SaberFileTypes.SelectMany(type => 
+            directoryManager.CustomSabers.EnumerateFiles($"*.{type}", SearchOption.AllDirectories));
 
     private class SaberFileInfoHashComparer : IEqualityComparer<SaberFileInfo>
     {

@@ -23,7 +23,16 @@ internal class WhackerPrefab : ISaberPrefab
         else Plugin.Log.Warn($"Prefab \"{prefab.name}\" is missing a RightSaber GameObject");
     }
 
-    public SaberInstanceSet Instantiate() => new SaberInstanceSet(prefab).WithTrails(leftTrails, rightTrails);
+    public SaberInstanceSet Instantiate()
+    {
+        var root = Object.Instantiate(prefab);
+        var left = root.transform.Find("LeftSaber");
+        var right = root.transform.Find("RightSaber");
+        var leftSaber = left != null ? new LegacyCustomSaber(left.gameObject, SaberType.SaberA) : null;
+        var rightSaber = right != null ? new LegacyCustomSaber(right.gameObject, SaberType.SaberB) : null;
+        return new(root, leftSaber, rightSaber, leftTrails, rightTrails);
+    }
+
     public ITrailData[] GetTrailsForType(SaberType saberType) => 
         saberType == SaberType.SaberA ? leftTrails : rightTrails;
 

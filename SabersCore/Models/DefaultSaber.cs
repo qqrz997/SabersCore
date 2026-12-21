@@ -1,4 +1,4 @@
-﻿using CustomSaber;
+﻿using AssetComponents.Components.Sabers;
 using SabersCore.Components;
 using UnityEngine;
 
@@ -8,17 +8,27 @@ public class DefaultSaber : ISaber
 {
     private readonly DefaultSaberColorer defaultSaberColorer;
 
-    public bool InUse { get; set; }
     public GameObject GameObject { get; }
     public EventManager? EventManager => null;
     
-    public DefaultSaber(GameObject defaultSaberObject)
+    public DefaultSaber(GameObject defaultSaberObject, SaberType saberType)
     {
         GameObject = defaultSaberObject;
-        defaultSaberColorer = GameObject.AddComponent<DefaultSaberColorer>();
+        defaultSaberColorer = new(defaultSaberObject, saberType);
     }
 
-    public void SetColor(Color color) => defaultSaberColorer.SetColor(color);
+    public void SetColorScheme(ColorScheme colorScheme)
+    {
+        defaultSaberColorer.SetColor(colorScheme);
+    }
+    
+    public void SetBoostColors(ColorScheme colorScheme, bool isBoostOn) { }
+
+    public void SetSpecificColor(Color color)
+    {
+        defaultSaberColorer.SetColor(color);
+    }
+
     public void SetParent(Transform parent)
     {
         GameObject.transform.SetParent(parent, false);
