@@ -7,8 +7,8 @@ namespace SabersCore.Components;
 
 public class CustomSaberTrail : SaberTrail
 {
-    private readonly SaberMovementData customTrailMovementData = new();
-    private readonly MaterialPropertyBlock materialPropertyBlock = new();
+    private SaberMovementData customTrailMovementData = null!;
+    private  MaterialPropertyBlock materialPropertyBlock = null!;
 
     private TimeHelper timeHelper = null!;
     private Transform trailTop = null!;
@@ -20,12 +20,14 @@ public class CustomSaberTrail : SaberTrail
         TimeHelper timeHelper,
         InitData initData)
     {
+        _movementData = customTrailMovementData = new();
+        materialPropertyBlock = new();
+        
         this.timeHelper = timeHelper;
         trailTop = initData.TrailTop;
         trailBottom = initData.TrailBottom;
         trailData = initData.TrailData;
         gameObject.layer = 12;
-        _movementData = customTrailMovementData;
     }
 
     public float OverrideWidth { private get; set; } = 1f;
